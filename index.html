@@ -1,62 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mason Abbott — Computer Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mason Abbott | Information Technology, Network Engineering &amp; Network Security</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="index.html">Mason Abbott</a>
-        <div class="links">
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="https://github.com/Mason-Abbott">GitHub</a>
-          <a href="mailto:mabbott@csus.edu">Email</a>
-        </div>
-      </nav>
-    </div>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html">Mason Abbott</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">Background</a>
+        <a href="https://github.com/Mason-Abbott" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <section>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Information Technology &bull; Network Engineering &bull; Network Security</p>
       <h1>Mason Abbott</h1>
       <p class="lead">
-        Computer Engineering student at California State University, Sacramento focusing on Information Technology, network engineering, and network security.
+        Computer Engineering student at California State University, Sacramento (expected May 2028)
+        focused on Information Technology, network engineering, and network security.
       </p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">Read Case Studies</a>
-        <a class="btn" href="https://github.com/Mason-Abbott">GitHub Profile</a>
-        <a class="btn" href="mailto:mabbott@csus.edu">mabbott@csus.edu</a>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn secondary" href="https://github.com/Mason-Abbott/Model-Access-Gateway" target="_blank" rel="noopener noreferrer">Model-Access-Gateway Repo</a>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Featured Projects</h2>
-    <article class="card">
-      <h3>Edge API Security Policy Engine</h3>
-      <p>Fail-closed request policy evaluator in Java 21 enforcing per-IP token-bucket rate limiting, token authentication and object-ownership checks, and positive-allowlist payload validation.</p>
-      <p><a href="projects/edge-policy-engine.html">Read case study</a> &middot; <a href="https://github.com/Mason-Abbott/Edge-API-Security-Policy-Engine">GitHub</a></p>
-    </article>
-</section>
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="card-meta">Network Engineering &bull; Rate Limiting &bull; Protocol Clients</p>
+          <h3>Model-Access-Gateway</h3>
+          <p>
+            HTTP/1.1 gateway in front of a local model service (fLLM) combining RFC 868 windowing,
+            concurrent WHOIS tier lookups and Redis RESP2 counters, and fail-closed HTTP 429 enforcement.
+          </p>
+          <div class="card-links">
+            <a href="projects/model-access-gateway.html">Read Case Study</a>
+            <a href="https://github.com/Mason-Abbott/Model-Access-Gateway" target="_blank" rel="noopener noreferrer">Repository</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <section id="skills">
-      <h2>Technical Background</h2>
+    <section id="about" class="section">
+      <h2>Background &amp; Credentials</h2>
       <ul>
-        <li><strong>Education:</strong> B.S. in Computer Engineering (Expected May 2028) &mdash; California State University, Sacramento; A.S. in Information Technology &amp; A.S. in Computer Science &mdash; Folsom Lake College</li>
-        <li><strong>Languages &amp; Tooling:</strong> Java, C, x86 assembly, Git, Linux/WSL</li>
-        <li><strong>Networking:</strong> TCP sliding-window &amp; congestion control, link-state routing, edge security policies</li>
-        <li><strong>Certifications:</strong> CompTIA Network+ ce, CompTIA A+ ce</li>
+        <li>
+          <strong>Education:</strong> B.S. in Computer Engineering at California State University,
+          Sacramento (Expected Graduation: May 2028); A.S. in Information Technology; A.S. in
+          Computer Science.
+        </li>
+        <li>
+          <strong>Certifications:</strong> CompTIA A+ ce, CompTIA Network+ ce.
+        </li>
+        <li>
+          <strong>Focus Areas:</strong> Information Technology, network engineering, and network
+          security.
+        </li>
       </ul>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      &copy; 2026 Mason Abbott &bull; <a href="https://github.com/Mason-Abbott">GitHub</a> &bull; <a href="mailto:mabbott@csus.edu">mabbott@csus.edu</a>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mason Abbott &bull; <a href="https://github.com/Mason-Abbott" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     </div>
   </footer>
 </body>
