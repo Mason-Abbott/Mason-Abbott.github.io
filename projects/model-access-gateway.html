@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model-Access-Gateway | Mason Abbott</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="../index.html">Mason Abbott</a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">Background</a>
+        <a href="https://github.com/Mason-Abbott/Model-Access-Gateway" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container case-study">
+    <p class="eyebrow">Case Study &bull; Network Engineering &amp; Traffic Control</p>
+    <h1>Model-Access-Gateway</h1>
+    <p class="lead">
+      A policy and rate-limiting gateway that sits in front of a local model service (fLLM) to regulate
+      incoming traffic, synchronize 60-second rate-limit windows over RFC 868 time, enforce tier quotas
+      via WHOIS and Redis RESP2, and fail closed when upstream checks or frames are invalid.
+    </p>
+
+    <section class="section">
+      <h2>Problem &amp; What I Built vs. Provided Scaffold</h2>
+      <p>
+        Unthrottled callers and burst traffic can overwhelm downstream inference endpoints. The gateway
+        acts as an HTTP/1.1 server to incoming clients and a protocol client to backend services so
+        requests are metered before reaching fLLM.
+      </p>
+      <ul>
+        <li>
+          <strong>What I Built:</strong> Implemented inbound/outbound HTTP/1.1 stream framing and
+          fail-closed admission logic in <code>Gateway.java</code>, wire-level protocol clients in
+          <code>TimeClient.java</code> (RFC 868), <code>WhoisClient.java</code>, and
+          <code>RedisClient.java</code> (RESP2), and socket/resource cleanup on error paths.
+        </li>
+        <li>
+          <strong>Provided Scaffold:</strong> The starter listener/executor setup, local mock services
+          under <code>services/</code> (RFC 868 Time, WHOIS, Redis RESP2, and
+          <code>services/fllm/eliza-provider.jar</code>), <code>start.sh</code>, and
+          <code>PROMPT.md</code> came from the coursework scaffold.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Architecture &amp; Key Tradeoffs</h2>
+      <ul>
+        <li>
+          <strong>HTTP/1.1 Stream Framing:</strong> Reads raw TCP byte streams across partial or
+          coalesced reads until complete headers (<code>\r\n\r\n</code>) and declared
+          <code>Content-Length</code> payload bytes are assembled.
+        </li>
+        <li>
+          <strong>Synchronized 60-Second Window:</strong> Queries the RFC 868 Time service over TCP to
+          derive the active 60-second window bucket rather than relying solely on unsynchronized local
+          assumptions.
+        </li>
+        <li>
+          <strong>Parallel Tier &amp; Counter Lookups:</strong> Queries WHOIS for caller tier policy
+          (<code>3</code> attempts for <code>DEFAULT</code>/unknown callers; <code>10</code> for
+          <code>REGISTERED</code> callers) and increments the window counter in Redis via RESP2
+          <code>INCR</code> concurrently before evaluating <code>attemptNumber &lt;= limit(tier)</code>.
+        </li>
+        <li>
+          <strong>Fail-Closed Admission:</strong> Returns <code>HTTP 429 Too Many Requests</code> when a
+          caller exceeds their window quota, and rejects malformed frames or upstream protocol/timeout
+          errors fail-closed while releasing sockets cleanly.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Verification &amp; Edge Cases</h2>
+      <p>
+        Tested against the local Time, WHOIS, Redis RESP2, and fLLM services using sequential and
+        repeated requests to verify tier limits (<code>3</code> vs. <code>10</code> requests per
+        60-second window), <code>HTTP 429</code> throttling once quota is exceeded, and boundary
+        handling for incomplete TCP reads and backend error responses.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Evidence &amp; Next Steps</h2>
+      <p>
+        Full source code, service scripts, and build instructions are published in
+        <a href="https://github.com/Mason-Abbott/Model-Access-Gateway" target="_blank" rel="noopener noreferrer">Mason-Abbott/Model-Access-Gateway</a>.
+        Next steps would be adding automated integration tests for window rollover boundaries and
+        structured observability metrics around rejected vs. forwarded requests.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
